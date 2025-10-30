@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SafePark - Parking Lot Manager</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <h1>SafePark - Parking Lot Manager</h1>
+      <div class="mode-switch">
+        <label class="switch-label">Mode</label>
+        <div class="segmented">
+          <button id="modeUserBtn" class="seg active">User</button>
+          <button id="modeAdminBtn" class="seg">Admin</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>Parking</h2>
+        <div class="row">
+          <div>
+            <label>Vehicle Plate</label>
+            <input type="text" id="plate" placeholder="TN-01-AB-1234" />
+          </div>
+          <div>
+            <label>Priority</label>
+            <select id="priority">
+              <option value="1" selected>Normal</option>
+              <option value="2">VIP</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions" style="margin:10px 0;">
+          <button class="btn" id="allocateBtn">Park</button>
+          <button class="btn warn" id="freeByPlateBtn">Exit</button>
+          <button class="btn secondary" id="clearFormBtn">Clear</button>
+        </div>
+
+        <hr />
+
+        <h2>Find</h2>
+        <div class="row">
+          <div>
+            <label>Search by Vehicle Plate</label>
+            <input type="text" id="searchPlate" placeholder="type to search..." />
+          </div>
+          <div>
+            <label>Search by Slot ID</label>
+            <input type="text" id="searchSlot" placeholder="e.g., S-005" />
+          </div>
+        </div>
+        <div class="actions" style="margin-top:10px;">
+          <button class="btn secondary" id="searchBtn">Search</button>
+          <button class="btn secondary" id="resetSearchBtn">Reset</button>
+        </div>
+
+        <hr />
+
+        <h2>Currently Parked</h2>
+        <div id="allocList" class="list"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Slots</h2>
+        <div class="toolbar">
+          <div class="actions">
+            <button class="btn secondary" id="sortByDistanceBtn">Sort by Distance</button>
+            <button class="btn secondary" id="sortByIdBtn">Sort by ID</button>
+          </div>
+          <div class="actions" data-role="admin">
+            <button class="btn secondary" id="toggleReservedBtn">Toggle Reserved</button>
+            <button class="btn secondary" id="toggleBlockedBtn">Toggle Blocked</button>
+            <input type="text" id="selectedSlotInput" placeholder="Select a slot..." style="width:180px;">
+          </div>
+        </div>
+        <div id="slotList" class="list"></div>
+
+        <div class="toolbar" data-role="admin" style="margin-top:12px;">
+          <div class="actions">
+            <button class="btn secondary" id="undoBtn" disabled>Undo</button>
+            <button class="btn secondary" id="redoBtn" disabled>Redo</button>
+          </div>
+          <div class="hint">Admin tools allow correcting mistakes and managing slot states.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
